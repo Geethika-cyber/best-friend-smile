@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Operation: Make You Smile</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#28213b;
+    background:linear-gradient(135deg,#ffe3ec,#e7e5ff,#dff8f2);display:grid;place-items:center;padding:22px}
+  .card{width:min(100%,520px);background:#ffffffdf;backdrop-filter:blur(10px);border:1px solid #fff;
+    border-radius:28px;padding:28px 22px;text-align:center;box-shadow:0 18px 55px #55447725}
+  .tag{display:inline-block;background:#f1eaff;color:#7052a4;border-radius:99px;padding:7px 13px;font-size:12px;font-weight:800;letter-spacing:1px}
+  h1{font-size:clamp(28px,7vw,40px);line-height:1.1;margin:18px 0 10px}
+  .face{font-size:76px;margin:10px 0;animation:bob 2s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-8px) rotate(4deg)}}
+  p{line-height:1.6;color:#615a70}
+  .buttons{display:grid;gap:12px;margin:22px 0}
+  button{border:0;border-radius:16px;padding:14px 18px;font-size:16px;font-weight:800;cursor:pointer;transition:.18s}
+  button:active{transform:scale(.97)}
+  .primary{background:#7656d8;color:white;box-shadow:0 7px 0 #5639ae}
+  .secondary{background:#fff0f5;color:#a33e69}
+  .message{display:none;background:#fff7dc;border-radius:18px;padding:17px;margin-top:16px;line-height:1.6}
+  .small{font-size:12px;color:#898197;margin-top:20px}
+  .pop{position:fixed;top:-30px;font-size:24px;pointer-events:none;animation:fall 2.8s linear forwards}
+  @keyframes fall{to{transform:translateY(110vh) rotate(600deg);opacity:0}}
+</style>
+</head>
+<body>
+<main class="card">
+  <span class="tag">TOP SECRET • FRIENDSHIP DEPARTMENT</span>
+  <div class="face" id="face">😤</div>
+  <h1>Operation: Make You Smile ❤️</h1>
+  <p><strong>Attention, best friend!</strong><br>
+  We have received a report that you are currently running on <b>100% anger</b> and <b>0% chill</b>. 😂</p>
+  <p>Before this friendship gets sent to the repair shop, please choose your next move:</p>
+
+  <div class="buttons">
+    <button class="primary" onclick="forgive()">🫶 Fine… I forgive you</button>
+    <button class="secondary" onclick="stillAngry()">😒 I'm still angry!</button>
+    <button class="secondary" onclick="joke()">😂 Make me laugh first</button>
+  </div>
+
+  <div class="message" id="message" aria-live="polite"></div>
+  <p class="small">Made with 100% friendship, 2% brain power and unlimited silliness. 🤝</p>
+</main>
+<script>
+const face=document.getElementById('face'), box=document.getElementById('message');
+function show(text, emoji){box.style.display='block';box.innerHTML=text;face.textContent=emoji;}
+function forgive(){
+  show("<b>YAYYYYY! 🎉</b><br>Friendship restored successfully!<br><br>I'm genuinely sorry for my behaviour. You matter to me, and I'll try to do better. No more bugs in this friendship software! ❤️","🥳");
+  confetti();
+}
+function stillAngry(){
+  show("<b>ERROR 404: Anger not found… just kidding! 🤣</b><br>Your anger has been forwarded to the Friendship Department. Expected processing time: one smile and maybe a snack. 🍟<br><br>Take your time. I'm still sorry, and I'm ready to listen.","🥹");
+}
+function joke(){
+  const jokes=[
+    "Why did the phone need glasses? Because it lost its contacts! 🤓",
+    "Our friendship is like Wi‑Fi: sometimes the signal gets weak, but I'm not disconnecting! 📶😂",
+    "Breaking news: Local best friend too awesome to stay angry for long. More updates at 9! 📰🤣"
+  ];
+  show(jokes[Math.floor(Math.random()*jokes.length)],"🤣");
+}
+function confetti(){
+  const bits=['🎉','💖','✨','🎊','❤️','⭐'];
+  for(let i=0;i<34;i++){
+    const el=document.createElement('div');el.className='pop';el.textContent=bits[Math.floor(Math.random()*bits.length)];
+    el.style.left=Math.random()*100+'vw';el.style.animationDelay=Math.random()*.7+'s';
+    document.body.appendChild(el);setTimeout(()=>el.remove(),3600);
+  }
+}
+</script>
+</body>
+</html>
